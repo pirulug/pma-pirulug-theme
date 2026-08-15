@@ -12,7 +12,7 @@
     }
 
     &:hover {
-      background: $gray-100;
+      background: var(--#{$prefix}tertiary-bg);
       text-decoration: none;
     }
   }
@@ -22,7 +22,7 @@
   padding: $spacer * 0.75;
   text-align: center;
   font-weight: $font-weight-bold;
-  border-bottom: $list-group-border-width solid $list-group-border-color;
+  border-bottom: $list-group-border-width solid var(--#{$prefix}border-color);
 }
 
 .dropdown-menu-footer {
@@ -36,7 +36,7 @@
   @include color-mode(dark) {
     .dropdown .list-group .list-group-item {
       &:hover {
-        background: $gray-900;
+        background: var(--#{$prefix}tertiary-bg);
       }
     }
   }

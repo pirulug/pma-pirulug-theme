@@ -47,8 +47,6 @@ textarea {
   border: none;
   padding: 0.5em;
   background: #eee;
-  // text-shadow: 1px 1px 2px $white;
-  // box-shadow: 1px 1px 2px $white inset;
 }
 
 .pma-fieldset {
@@ -69,7 +67,7 @@ textarea {
     max-width: 100%;
     box-shadow: 3px 3px 15px #bbb;
     width: initial;
-    font-size: 1em;
+    font-size: 0.95em;
   }
 }
 
@@ -79,13 +77,11 @@ textarea {
     .pma-fieldset {
       background: $body-bg-dark;
       .pma-fieldset {
-        // border: 1px solid #aaa;
         background: $body-bg-dark;
       }
 
       legend {
         color: $body-color-dark;
-        // border: 1px solid #aaa;
         background-color: $body-bg-dark;
         box-shadow: 3px 3px 15px #000;
       }
@@ -908,7 +904,8 @@ div.sqlvalidate {
 
 .result_query {
   div.sqlOuter {
-    background: #e5e5e5;
+    background: var(--#{$prefix}tertiary-bg);
+    border: 1px solid var(--#{$prefix}border-color);
     text-align: left;
   }
 }
@@ -918,7 +915,8 @@ div.sqlvalidate {
   @include color-mode(dark) {
     .result_query {
       div.sqlOuter {
-        background: $body-bg-dark;
+        background: $body-secondary-bg-dark;
+        border-color: $border-color-dark;
       }
     }
   }
@@ -926,7 +924,9 @@ div.sqlvalidate {
 
 #PMA_slidingMessage code.sql,
 div.sqlvalidate {
-  background: #e5e5e5;
+  background: var(--#{$prefix}tertiary-bg);
+  color: var(--#{$prefix}body-color);
+  border: 1px solid var(--#{$prefix}border-color);
 }
 
 textarea#partitiondefinition {
@@ -2298,12 +2298,14 @@ table.show_create {
       .message span.action:hover,
       .toolbar .button:hover,
       .switch_button:hover {
-        background: #ddd;
+        background: $body-tertiary-bg-dark;
+        color: $body-emphasis-color-dark;
       }
 
       .toolbar {
         .button.active {
-          background: #ddd;
+          background: $body-secondary-bg-dark;
+          color: $primary-text-dark;
         }
       }
 
@@ -2312,20 +2314,20 @@ table.show_create {
         background: $body-bg-dark;
 
         &.console_dark_theme {
-          background: $black;
+          background: #111317;
           color: $white;
 
           .CodeMirror-wrap {
-            background: $black;
+            background: #111317;
             color: $white;
           }
 
           .action_content {
-            color: $black;
+            color: $body-color-dark;
           }
 
           .message {
-            border-color: #373b41;
+            border-color: #2e333d;
           }
 
           .CodeMirror-cursor {

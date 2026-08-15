@@ -5,7 +5,8 @@
   top: 0;
   left: 0;
   height: 100vh;
-  background-color: $gray-100;
+  background-color: var(--#{$prefix}tertiary-bg);
+  border-right: 1px solid var(--#{$prefix}border-color);
   z-index: 800;
 
   ul {
@@ -19,6 +20,7 @@
   }
 
   select {
+
     &#select_server,
     &#lightm_db {
       width: 100%;
@@ -30,7 +32,7 @@
       text-align: center;
       margin: 0;
       margin-left: 0.75em;
-      border-left: 1px solid #666;
+      border-left: 1px solid rgba(var(--#{$prefix}body-color-rgb), 0.25);
     }
   }
 
@@ -47,13 +49,15 @@
   }
 
   #pmalogo {
-    background-color: $body-bg-alt;
+    background-color: transparent;
     padding: 6px 10px;
+    border-bottom: 1px solid var(--#{$prefix}border-color);
   }
 
   #navipanellinks {
     padding: 8px 10px;
-    background-color: rgba($black, 0.03);
+    background-color: rgba(var(--#{$prefix}body-color-rgb), 0.03);
+    border-bottom: 1px solid var(--#{$prefix}border-color);
 
     a {
       display: inline-block;
@@ -88,7 +92,7 @@
   left: 0;
   z-index: 0;
 
-  > img.throbber {
+  >img.throbber {
     display: none;
     margin: 0.3em auto 0;
   }
@@ -106,16 +110,15 @@
   margin-left: 0.75em;
 
   select {
-    background: linear-gradient($white, #f1f1f1, $white);
-    -webkit-border-radius: 2px;
-    border-radius: 2px;
-    border: 1px solid #bbb;
-    border-top: 1px solid #bbb;
-    color: #333;
+    background: var(--#{$prefix}body-bg);
+    -webkit-border-radius: 4px;
+    border-radius: 4px;
+    border: 1px solid var(--#{$prefix}border-color);
+    color: var(--#{$prefix}body-color);
     padding: 4px 6px;
     margin: 0 0 0;
     width: 92%;
-    font-size: 1.11em;
+    font-size: $font-size-base;
   }
 }
 
@@ -137,15 +140,17 @@
   margin: 0;
   margin-left: 5px;
   overflow: hidden;
-  color: #444;
+  color: var(--#{$prefix}body-color);
   height: 74%;
   position: relative;
+  font-size: $font-size-base;
 
   a {
-    color: $black;
+    color: var(--#{$prefix}body-color);
     padding-left: 0;
 
     &:hover {
+      color: var(--#{$prefix}primary);
       text-decoration: none;
     }
   }
@@ -166,8 +171,9 @@
 
     &.activePointer,
     &.selected {
-      color: $black;
-      background-color: #ddd;
+      color: var(--#{$prefix}body-color);
+      background-color: rgba(var(--#{$prefix}primary-rgb), 0.15);
+      border-radius: 3px;
     }
 
     .dbItemControls {
@@ -267,17 +273,18 @@
         z-index: 10;
       }
 
-      a + a {
+      a+a {
         left: 100%;
       }
 
       &.double {
+
         a,
         u {
           left: 33%;
         }
 
-        a + a {
+        a+a {
           left: 85%;
         }
       }
@@ -297,11 +304,12 @@
   }
 
   li {
-    &.last > ul {
+    &.last>ul {
       background: none;
     }
 
     > {
+
       a,
       i {
         line-height: 1.5em;
@@ -322,7 +330,7 @@
     }
   }
 
-  .last > .list_container {
+  .last>.list_container {
     border-left: 0 solid #666;
   }
 }
@@ -380,8 +388,8 @@ li.fast_filter {
   width: 20px;
   height: 22px;
   line-height: 22px;
-  background: #eee;
-  color: #555;
+  background: var(--#{$prefix}tertiary-bg);
+  color: var(--#{$prefix}body-color);
   font-weight: bold;
   position: fixed;
   top: 0;
@@ -389,9 +397,7 @@ li.fast_filter {
   text-align: center;
   cursor: pointer;
   z-index: 800;
-  text-shadow: 0 1px 0 $white;
-  filter: dropshadow(color = $white, offx = 0, offy = 1);
-  border: 1px solid rgba($black, 0.125);
+  border: 1px solid var(--#{$prefix}border-color);
 }
 
 // Quick warp links
@@ -407,7 +413,8 @@ li.fast_filter {
 
     &:hover {
       .drop_button {
-        background: $white;
+        background: var(--#{$prefix}primary);
+        color: $white;
       }
 
       ul {
@@ -422,12 +429,12 @@ li.fast_filter {
       overflow: hidden;
       overflow-y: auto;
       list-style: none;
-      background: $white;
-      border: 1px solid #ddd;
+      background: var(--#{$prefix}body-bg);
+      border: 1px solid var(--#{$prefix}border-color);
       border-radius: 0.3em;
       border-top-right-radius: 0;
       border-bottom-right-radius: 0;
-      box-shadow: 0 0 5px #ccc;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
       top: 100%;
       left: 3px;
       right: 0;
@@ -439,11 +446,11 @@ li.fast_filter {
       white-space: nowrap;
       padding: 0;
       border-radius: 0;
-      // height: 30px;
 
       a {
         line-height: 1.5em;
         padding-left: 0.3em;
+        color: var(--#{$prefix}body-color);
       }
 
       img {
@@ -451,7 +458,7 @@ li.fast_filter {
       }
 
       &:hover {
-        background: #f2f2f2;
+        background: var(--#{$prefix}tertiary-bg);
       }
     }
 
@@ -469,9 +476,10 @@ li.fast_filter {
 
   .drop_button {
     padding: 0.3em;
-    border: 1px solid #ddd;
+    border: 1px solid var(--#{$prefix}border-color);
     border-radius: 0.3em;
-    background: #f2f2f2;
+    background: var(--#{$prefix}tertiary-bg);
+    color: var(--#{$prefix}body-color);
     cursor: pointer;
   }
 }
@@ -481,10 +489,10 @@ li.fast_filter {
   @include color-mode(dark) {
     #pma_navigation {
       background: $body-bg-dark;
+      border-right: 1px solid var(--#{$prefix}border-color);
 
       #pmalogo {
-        // background-color: $body-bg-alt-dark;
-        @extend .bg-body-tertiary;
+        background-color: transparent;
       }
     }
 
@@ -493,35 +501,40 @@ li.fast_filter {
 
       a {
         color: $body-color-dark;
+
+        &:hover {
+          color: $primary-text-dark;
+        }
       }
 
       li {
+
         &.activePointer,
         &.selected {
-          color: $body-color-dark;
-          background-color: rgba(0, 0, 0, 0.5);
+          color: $body-emphasis-color-dark;
+          background-color: rgba(var(--#{$prefix}primary-rgb), 0.25);
         }
       }
 
       div {
         &.block {
           i {
-            border-left: 1px solid #666;
-            border-bottom: 1px solid #666;
+            border-left: 1px solid rgba(255, 255, 255, 0.2);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
           }
 
           b {
-            border-left: 1px solid #666;
+            border-left: 1px solid rgba(255, 255, 255, 0.2);
           }
         }
       }
 
       .list_container {
-        border-left: 1px solid #666;
+        border-left: 1px solid rgba(255, 255, 255, 0.2);
       }
 
-      .last > .list_container {
-        border-left: 0 solid #666;
+      .last>.list_container {
+        border-left: 0 solid transparent;
       }
     }
 
@@ -530,18 +543,19 @@ li.fast_filter {
         &:hover {
           .drop_button {
             background: $primary;
+            color: $white;
           }
         }
 
         ul {
           background: $body-bg-dark;
-          border: none;
-          box-shadow: 0 0 5px $body-bg-dark;
+          border: 1px solid $border-color-dark;
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
         }
 
         li {
           &:hover {
-            background: #f2f2f2;
+            background: $body-tertiary-bg-dark;
           }
         }
       }
@@ -552,4 +566,9 @@ li.fast_filter {
       }
     }
   }
+}
+
+
+#floating_menubar {
+  z-index: 99;
 }

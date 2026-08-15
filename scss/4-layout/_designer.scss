@@ -480,11 +480,12 @@ a {
 }
 
 #name-panel {
-  border-bottom: 1px solid grey;
+  border-bottom: 1px solid var(--#{$prefix}border-color);
   text-align: center;
-  background: #efefef;
+  background: var(--#{$prefix}tertiary-bg);
+  color: var(--#{$prefix}body-color);
   width: 100%;
-  font-size: 1.2em;
+  font-size: 1.1em;
   padding: 5px;
   font-weight: bold;
 }

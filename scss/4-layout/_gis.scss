@@ -22,7 +22,10 @@ a.close_gis_editor {
 }
 
 #gis_data_editor {
-  background: #d0dce0;
+  background: var(--#{$prefix}tertiary-bg);
+  border: 1px solid var(--#{$prefix}border-color);
+  border-radius: 4px;
+  color: var(--#{$prefix}body-color);
   padding: 15px;
   min-height: 500px;
 

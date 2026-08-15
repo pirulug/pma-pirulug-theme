@@ -1,9 +1,12 @@
 .breadcrumb-navbar {
   padding: $breadcrumb-navbar-padding-y $breadcrumb-navbar-padding-x;
   margin-bottom: $breadcrumb-navbar-margin-bottom;
-  background-color: $breadcrumb-navbar-bg;
+  background-color: var(--#{$prefix}tertiary-bg);
+  border-bottom: 1px solid var(--#{$prefix}border-color);
 
   .breadcrumb-item {
+    font-size: $font-size-base;
+
     + .breadcrumb-comment {
       padding-left: $breadcrumb-item-padding-x;
     }
@@ -18,7 +21,8 @@
 @if $enable-dark-mode {
   @include color-mode(dark) {
     .breadcrumb-navbar {
-      @extend .bg-body-tertiary;
+      background-color: var(--#{$prefix}tertiary-bg);
+      border-bottom: 1px solid var(--#{$prefix}border-color);
     }
   }
 }
