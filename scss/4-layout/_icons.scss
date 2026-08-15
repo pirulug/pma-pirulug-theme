@@ -680,3 +680,11 @@
 .ic_s_fulltext {
   background-image: url('../img/s_fulltext.png');
 }
+
+.ic_user {
+  background-image: url("../img/user.svg");
+}
+
+[data-bs-theme="dark"] .ic_user {
+  background-image: url("../img/dark/user.svg");
+}
