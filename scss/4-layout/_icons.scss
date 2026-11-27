@@ -1,690 +1,604 @@
+@mixin pma-icon($file, $color: currentColor) {
+  background-image: none;
+  background-color: $color;
+  -webkit-mask-image: url("../img/icons/#{$file}.svg");
+  mask-image: url("../img/icons/#{$file}.svg");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
 .icon {
+  display: inline-block;
   margin: 0;
-  margin-left: 0.3em;
   padding: 0 !important;
   width: 16px;
   height: 16px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  vertical-align: middle;
 }
 
 .icon_fulltext {
-  width: 50px;
-  height: 19px;
+  width: 20px;
+  height: 16px;
 }
 
-.ic_asc_order {
-  background-image: url('../img/asc_order.png');
+// Navigation & Sorting
+.ic_asc_order,
+.ic_s_asc {
+  @include pma-icon("arrow-up");
 }
 
-.ic_b_bookmark {
-  background-image: url('../img/bookmark-plus.svg');
+.ic_s_desc {
+  @include pma-icon("arrow-down");
+}
+
+.ic_b_firstpage {
+  @include pma-icon("chevrons-left");
+}
+
+.ic_b_lastpage {
+  @include pma-icon("chevrons-right");
+}
+
+.ic_b_prevpage,
+.ic_b_left {
+  @include pma-icon("chevron-left");
+}
+
+.ic_b_nextpage,
+.ic_b_right {
+  @include pma-icon("chevron-right");
+}
+
+.ic_s_top {
+  @include pma-icon("chevrons-up");
+}
+
+.ic_b_home {
+  @include pma-icon("home");
+}
+
+.ic_s_collapseall {
+  @include pma-icon("minimize-2");
+}
+
+.ic_b_plus {
+  @include pma-icon("plus-square");
+}
+
+.ic_b_minus {
+  @include pma-icon("minus-square");
+}
+
+.ic_b_more,
+.ic_more {
+  @include pma-icon("more-horizontal");
+}
+
+.ic_window-new {
+  @include pma-icon("external-link");
+}
+
+// Databases, Tables & Structure
+.ic_database,
+.ic_s_db {
+  @include pma-icon("database");
+}
+
+.ic_b_sdb {
+  @include pma-icon("database");
+  width: 12px;
+  height: 12px;
+}
+
+.ic_b_newdb {
+  @include pma-icon("folder-plus", var(--#{$prefix}success));
+}
+
+.ic_b_group {
+  @include pma-icon("folder");
+}
+
+.ic_s_tbl {
+  @include pma-icon("grid");
 }
 
 .ic_b_browse,
 .ic_b_sbrowse {
-  background-image: url('../img/table-browse.svg');
+  @include pma-icon("table");
 }
 
-.ic_b_calendar {
-  background-image: url('../img/b_calendar.png');
+.ic_b_newtbl,
+.ic_b_snewtbl,
+.ic_b_table_add,
+.ic_b_column_add,
+.ic_b_view_add,
+.ic_centralColumns_add {
+  @include pma-icon("plus-square", var(--#{$prefix}success));
 }
 
-.ic_b_chart {
-  background-image: url('../img/chart.svg');
-}
-
-.ic_b_close {
-  background-image: url('../img/close.svg');
-}
-
-.ic_b_column_add {
-  background-image: url('../img/col-plus.svg');
-}
-
-.ic_b_comment {
-  background-image: url('../img/comment.svg');
-}
-
-.ic_b_dbstatistics {
-  background-image: url('../img/b_dbstatistics.png');
-}
-
-.ic_b_deltbl {
-  background-image: url('../img/table-minus.svg');
-}
-
-.ic_b_docs {
-  background-image: url('../img/help.svg');
-}
-
-.ic_b_docsql {
-  background-image: url('../img/b_docsql.png');
-}
-
-.ic_b_drop {
-  background-image: url('../img/minus.svg');
-}
-
-.ic_b_edit {
-  background-image: url('../img/edit.svg');
-}
-
-.ic_b_empty {
-  background-image: url('../img/shredder.svg');
-}
-
+.ic_b_props,
 .ic_b_engine {
-  background-image: url('../img/database-engine.svg');
+  @include pma-icon("cpu");
 }
 
-.ic_b_event_add {
-  background-image: url('../img/event-plus.svg');
+.ic_b_view,
+.ic_b_views,
+.ic_s_views {
+  @include pma-icon("layers");
 }
 
-.ic_b_events {
-  background-image: url('../img/event.svg');
-}
-
-.ic_b_export,
-.ic_b_tblexport {
-  background-image: url('../img/export.svg');
-}
-
-.ic_b_favorite {
-  background-image: url('../img/favorite.svg');
-}
-
-.ic_b_find_replace {
-  background-image: url('../img/search-replace.svg');
-}
-
-.ic_b_firstpage {
-  background-image: url('../img/b_firstpage.png');
-}
-
-.ic_b_ftext {
-  background-image: url('../img/field-index-text.svg');
-}
-
-.ic_b_globe {
-  background-image: url('../img/globe-alt.svg');
-}
-
-.ic_b_group {
-  background-image: url('../img/databases.svg');
-}
-
-.ic_b_help {
-  background-image: url('../img/help-alt.svg');
-}
-
-.ic_b_home {
-  background-image: url('../img/home.svg');
-}
-
-.ic_b_import,
-.ic_b_tblimport {
-  background-image: url('../img/import.svg');
-}
-
-.ic_b_index {
-  background-image: url('../img/field-index.svg');
-}
-
-.ic_b_index_add {
-  background-image: url('../img/index-plus.svg');
-}
-
-.ic_b_inline_edit {
-  background-image: url('../img/b_inline_edit.png');
-}
-
-.ic_b_insrow {
-  background-image: url('../img/row-plus.svg');
-}
-
-.ic_b_lastpage {
-  background-image: url('../img/b_lastpage.png');
-}
-
-.ic_b_minus {
-  background-image: url('../img/tree-collapse.svg');
-}
-
-.ic_b_more {
-  background-image: url('../img/triangle-down-1.svg');
-}
-
-.ic_b_move {
-  background-image: url('../img/col-move.svg');
-}
-
-.ic_b_newdb {
-  background-image: url('../img/database-plus.svg');
-}
-
-.ic_db_drop {
-  background-image: url('../img/database-minus.svg');
-}
-
-.ic_b_newtbl {
-  background-image: url('../img/b_newtbl.png');
-}
-
-.ic_b_nextpage {
-  background-image: url('../img/b_nextpage.png');
-}
-
-.ic_b_no_favorite {
-  background-image: url('../img/favorite-alt.svg');
-}
-
-.ic_b_pdfdoc {
-  background-image: url('../img/b_pdfdoc.png');
-}
-
-.ic_b_plugin {
-  background-image: url('../img/plugin.svg');
-}
-
-.ic_b_plus {
-  background-image: url('../img/tree-expand.svg');
-}
-
-.ic_b_prevpage {
-  background-image: url('../img/b_prevpage.png');
-}
-
-.ic_b_primary {
-  background-image: url('../img/key-primary.svg');
-}
-
-.ic_b_print {
-  background-image: url('../img/print.svg');
-}
-
-.ic_b_props {
-  background-image: url('../img/table-engine.svg');
+.ic_centralColumns {
+  @include pma-icon("columns");
 }
 
 .ic_b_relations {
-  background-image: url('../img/designer.svg');
+  @include pma-icon("git-branch");
 }
 
-.ic_b_report {
-  background-image: url('../img/report.svg');
+.ic_normalize {
+  @include pma-icon("tool");
+}
+
+// Actions & Editing
+.ic_b_edit {
+  @include pma-icon("edit-2");
+}
+
+.ic_b_inline_edit {
+  @include pma-icon("edit-3");
 }
 
 .ic_b_rename {
-  background-image: url('../img/b_rename.svg');
+  @include pma-icon("edit");
 }
 
-.ic_b_routine_add {
-  background-image: url('../img/routine-plus.svg');
-}
-
-.ic_b_routines {
-  background-image: url('../img/routine.svg');
+.ic_b_insrow {
+  @include pma-icon("file-plus", var(--#{$prefix}success));
 }
 
 .ic_b_save,
 .ic_b_saveimage {
-  background-image: url('../img/save.svg');
+  @include pma-icon("save");
 }
 
-.ic_b_sdb {
-  background-image: url('../img/b_sdb.png');
-  width: 10px;
-  height: 10px;
-}
-
-.ic_b_search {
-  background-image: url('../img/search.svg');
-}
-
-.ic_b_select {
-  background-image: url('../img/search-across.svg');
-}
-
-.ic_b_snewtbl {
-  background-image: url('../img/b_snewtbl.png');
-}
-
-.ic_b_spatial {
-  background-image: url('../img/field-spatial.svg');
-}
-
-.ic_b_sql {
-  background-image: url('../img/sql.svg');
-}
-
-.ic_b_sqldoc {
-  background-image: url('../img/b_sqldoc.png');
-}
-
-.ic_b_sqlhelp {
-  background-image: url('../img/manual.svg');
-}
-
-.ic_b_table_add {
-  background-image: url('../img/table-plus.svg');
-}
-
-.ic_b_tblanalyse {
-  background-image: url('../img/table-analyse.svg');
-}
-
-.ic_b_tblops {
-  background-image: url('../img/preferences.svg');
-}
-
-.ic_b_tbloptimize {
-  background-image: url('../img/optimize.svg');
-}
-
-.ic_b_tipp {
-  background-image: url('../img/b_tipp.png');
-}
-
-.ic_b_trigger_add {
-  background-image: url('../img/flag-plus.svg');
-}
-
-.ic_b_triggers {
-  background-image: url('../img/flag.svg');
+.ic_b_move {
+  @include pma-icon("move");
 }
 
 .ic_b_undo {
-  background-image: url('../img/b_undo.png');
+  @include pma-icon("rotate-ccw");
+}
+
+.ic_b_close {
+  @include pma-icon("x");
+}
+
+.ic_b_deltbl,
+.ic_b_drop,
+.ic_col_drop,
+.ic_centralColumns_delete {
+  @include pma-icon("trash-2", var(--#{$prefix}danger));
+}
+
+.ic_b_empty {
+  @include pma-icon("delete", var(--#{$prefix}danger));
+}
+
+.ic_b_export,
+.ic_b_tblexport {
+  @include pma-icon("upload");
+}
+
+.ic_b_import,
+.ic_b_tblimport {
+  @include pma-icon("download");
+}
+
+.ic_b_print {
+  @include pma-icon("printer");
+}
+
+.ic_b_pdfdoc,
+.ic_b_ftext {
+  @include pma-icon("file-text");
+}
+
+// SQL, Search & Console
+.ic_b_sql,
+.ic_console {
+  @include pma-icon("terminal");
+}
+
+.ic_b_search,
+.ic_b_select {
+  @include pma-icon("search");
+}
+
+.ic_b_find_replace {
+  @include pma-icon("repeat");
+}
+
+.ic_b_routines,
+.ic_php_sym {
+  @include pma-icon("code");
+}
+
+.ic_b_routine_add,
+.ic_b_index_add {
+  @include pma-icon("plus-circle", var(--#{$prefix}success));
+}
+
+.ic_b_triggers,
+.ic_b_trigger_add,
+.ic_b_tbloptimize {
+  @include pma-icon("zap");
+}
+
+.ic_b_events {
+  @include pma-icon("clock");
+}
+
+.ic_b_event_add,
+.ic_b_calendar {
+  @include pma-icon("calendar");
+}
+
+.ic_b_bookmark {
+  @include pma-icon("bookmark");
+}
+
+.ic_b_comment {
+  @include pma-icon("message-square");
+}
+
+// Indexes & Keys
+.ic_b_primary {
+  @include pma-icon("key", var(--#{$prefix}warning));
 }
 
 .ic_b_unique {
-  background-image: url('../img/field-index-uinique.svg');
+  @include pma-icon("hash");
 }
 
-.ic_b_usradd {
-  background-image: url('../img/user-plus.svg');
+.ic_b_index {
+  @include pma-icon("list");
 }
 
-.ic_b_usrdrop {
-  background-image: url('../img/user-minus.svg');
+.ic_b_spatial {
+  @include pma-icon("map-pin");
 }
 
-.ic_b_usredit,
-.ic_b_usrcheck {
-  background-image: url('../img/user.svg');
+// Users & Security
+.ic_user,
+.ic_b_usredit {
+  @include pma-icon("user");
 }
 
 .ic_b_usrlist {
-  background-image: url('../img/users.svg');
+  @include pma-icon("users");
 }
 
-.ic_b_versions {
-  background-image: url('../img/version.svg');
+.ic_b_usradd {
+  @include pma-icon("user-plus", var(--#{$prefix}success));
 }
 
-.ic_b_view {
-  background-image: url('../img/b_view.png');
+.ic_b_usrcheck {
+  @include pma-icon("user-check");
 }
 
-.ic_b_view_add {
-  background-image: url('../img/table-view-plus.svg');
-}
-
-.ic_b_views {
-  background-image: url('../img/table-view.svg');
-}
-
-.ic_b_left {
-  background-image: url('../img/b_left.png');
-}
-
-.ic_b_right {
-  background-image: url('../img/b_right.png');
-}
-
-.ic_bd_browse {
-  background-image: url('../img/bd_browse.png');
-}
-
-.ic_bd_deltbl {
-  background-image: url('../img/bd_deltbl.png');
-}
-
-.ic_bd_drop {
-  background-image: url('../img/bd_drop.png');
-}
-
-.ic_bd_edit {
-  background-image: url('../img/bd_edit.png');
-}
-
-.ic_bd_empty {
-  background-image: url('../img/bd_empty.png');
-}
-
-.ic_bd_export {
-  background-image: url('../img/bd_export.png');
-}
-
-.ic_bd_firstpage {
-  background-image: url('../img/bd_firstpage.png');
-}
-
-.ic_bd_ftext {
-  background-image: url('../img/bd_ftext.png');
-}
-
-.ic_bd_index {
-  background-image: url('../img/bd_index.png');
-}
-
-.ic_bd_insrow {
-  background-image: url('../img/bd_insrow.png');
-}
-
-.ic_bd_lastpage {
-  background-image: url('../img/bd_lastpage.png');
-}
-
-.ic_bd_nextpage {
-  background-image: url('../img/bd_nextpage.png');
-}
-
-.ic_bd_prevpage {
-  background-image: url('../img/bd_prevpage.png');
-}
-
-.ic_bd_primary {
-  background-image: url('../img/key.svg');
-}
-
-.ic_bd_routine_add {
-  background-image: url('../img/bd_routine_add.png');
-}
-
-.ic_bd_sbrowse {
-  background-image: url('../img/bd_sbrowse.png');
-}
-
-.ic_bd_select {
-  background-image: url('../img/bd_select.png');
-}
-
-.ic_bd_spatial {
-  background-image: url('../img/bd_spatial.png');
-}
-
-.ic_bd_unique {
-  background-image: url('../img/bd_unique.png');
-}
-
-.ic_centralColumns {
-  background-image: url('../img/col.svg');
-}
-
-.ic_centralColumns_add {
-  background-image: url('../img/col-plus.svg');
-}
-
-.ic_centralColumns_delete {
-  background-image: url('../img/col-minus.svg');
-}
-
-.ic_col_drop {
-  background-image: url('../img/col_drop.png');
-}
-
-.ic_console {
-  background-image: url('../img/console.svg');
-}
-
-.ic_database,
-.ic_s_db {
-  background-image: url('../img/database.svg');
-}
-
-.ic_eye {
-  background-image: url('../img/glasses.svg');
-}
-
-.ic_eye_grey {
-  background-image: url('../img/eye_grey.png');
-}
-
-.ic_hide {
-  background-image: url('../img/visibility-hidden.svg');
-}
-
-.ic_item {
-  background-image: url('../img/item.png');
-  width: 9px;
-  height: 9px;
-}
-
-.ic_lightbulb {
-  background-image: url('../img/lightbulb.png');
-}
-
-.ic_lightbulb_off {
-  background-image: url('../img/lightbulb_off.png');
-}
-
-.ic_more {
-  background-image: url('../img/more.png');
-  width: 13px;
-}
-
-.ic_new_data {
-  background-image: url('../img/new_data.png');
-}
-
-.ic_new_data_hovered {
-  background-image: url('../img/new_data_hovered.png');
-}
-
-.ic_new_data_selected {
-  background-image: url('../img/new_data_selected.png');
-}
-
-.ic_new_data_selected_hovered {
-  background-image: url('../img/new_data_selected_hovered.png');
-}
-
-.ic_new_struct {
-  background-image: url('../img/new_struct.png');
-}
-
-.ic_new_struct_hovered {
-  background-image: url('../img/new_struct_hovered.png');
-}
-
-.ic_new_struct_selected {
-  background-image: url('../img/new_struct_selected.png');
-}
-
-.ic_new_struct_selected_hovered {
-  background-image: url('../img/new_struct_selected_hovered.png');
-}
-
-.ic_normalize {
-  background-image: url('../img/wizard.svg');
-}
-
-.ic_pause {
-  background-image: url('../img/pause.svg');
-}
-
-.ic_php_sym {
-  background-image: url('../img/php_sym.png');
-}
-
-.ic_play {
-  background-image: url('../img/triangle-right-1.svg');
-}
-
-.ic_s_asc {
-  background-image: url('../img/sort-asc.svg');
-}
-
-.ic_s_asci {
-  background-image: url('../img/charset.svg');
-}
-
-.ic_s_attention {
-  background-image: url('../img/s_attention.png');
-}
-
-.ic_s_cancel {
-  background-image: url('../img/s_cancel.png');
-}
-
-.ic_s_cancel2 {
-  background-image: url('../img/s_cancel2.png');
-}
-
-.ic_s_cog {
-  background-image: url('../img/gear.svg');
-}
-
-.ic_s_collapseall {
-  background-image: url('../img/s_collapseall.png');
-  background-position: center;
-}
-
-.ic_s_desc {
-  background-image: url('../img/sort-desc.svg');
-}
-
-.ic_s_error {
-  background-image: url('../img/error.svg');
-}
-
-.ic_s_host {
-  background-image: url('../img/host.svg');
-}
-
-.ic_s_info {
-  background-image: url('../img/s_info.png');
-}
-
-.ic_s_lang {
-  background-image: url('../img/language.svg');
-}
-
-.ic_s_link {
-  background-image: url('../img/link.svg');
-}
-
-.ic_s_lock {
-  background-image: url('../img/lock.svg');
-}
-
-.ic_s_unlock {
-  background-image: url('../img/lock-open.svg');
-}
-
-.ic_s_loggoff {
-  background-image: url('../img/sign-out.svg');
-}
-
-.ic_s_notice {
-  background-image: url('../img/notice.svg');
-}
-
-.ic_s_okay {
-  background-image: url('../img/check.svg');
-}
-
-.ic_s_passwd {
-  background-image: url('../img/password.svg');
-}
-
-.ic_s_process {
-  background-image: url('../img/s_process.png');
-}
-
-.ic_s_really {
-  background-image: url('../img/s_really.png');
-  width: 11px;
-  height: 11px;
-}
-
-.ic_s_reload {
-  background-image: url('../img/reload.svg');
-}
-
-.ic_s_replication {
-  background-image: url('../img/replication.svg');
+.ic_b_usrdrop {
+  @include pma-icon("user-minus", var(--#{$prefix}danger));
 }
 
 .ic_s_rights {
-  background-image: url('../img/user-props.svg');
+  @include pma-icon("shield");
 }
 
-.ic_s_sortable {
-  background-image: url('../img/s_sortable.png');
+.ic_s_passwd {
+  @include pma-icon("key");
+}
+
+.ic_s_lock {
+  @include pma-icon("lock");
+}
+
+.ic_s_loggoff {
+  @include pma-icon("log-out");
+}
+
+// Server, Status & Settings
+.ic_s_host {
+  @include pma-icon("server");
 }
 
 .ic_s_status {
-  background-image: url('../img/server.svg');
+  @include pma-icon("bar-chart");
 }
 
-.ic_s_success {
-  background-image: url('../img/success.svg');
+.ic_b_chart {
+  @include pma-icon("bar-chart-2");
 }
 
-.ic_s_sync {
-  background-image: url('../img/s_sync.png');
+.ic_b_dbstatistics {
+  @include pma-icon("pie-chart");
 }
 
-.ic_s_tbl {
-  background-image: url('../img/table.svg');
+.ic_s_process,
+.ic_b_tblanalyse {
+  @include pma-icon("activity");
+}
+
+.ic_s_vars,
+.ic_b_tblops {
+  @include pma-icon("sliders");
+}
+
+.ic_s_cog {
+  @include pma-icon("settings");
 }
 
 .ic_s_theme {
-  background-image: url('../img/theme.svg');
+  @include pma-icon("droplet");
 }
 
-.ic_s_top {
-  background-image: url('../img/caret-up-stop.svg');
+.ic_s_lang,
+.ic_b_globe {
+  @include pma-icon("globe");
+}
+
+.ic_s_asci {
+  @include pma-icon("type");
+}
+
+.ic_s_replication {
+  @include pma-icon("copy");
+}
+
+.ic_s_reload {
+  @include pma-icon("refresh-cw");
+}
+
+.ic_s_sync {
+  @include pma-icon("refresh-ccw");
+}
+
+.ic_s_sortable {
+  @include pma-icon("menu");
+}
+
+.ic_s_link {
+  @include pma-icon("link");
 }
 
 .ic_s_unlink {
-  background-image: url('../img/link-broken.svg');
+  @include pma-icon("link-2");
 }
 
-.ic_s_vars {
-  background-image: url('../img/database-vars.svg');
+.ic_b_plugin {
+  @include pma-icon("package");
 }
 
-.ic_s_views {
-  background-image: url('../img/s_views.png');
+.ic_b_versions {
+  @include pma-icon("git-commit");
 }
 
+.ic_b_report {
+  @include pma-icon("flag");
+}
+
+// Docs, Help & Feedback
+.ic_b_docs,
+.ic_b_docsql {
+  @include pma-icon("book-open", var(--#{$prefix}info));
+}
+
+.ic_b_sqldoc {
+  @include pma-icon("book", var(--#{$prefix}info));
+}
+
+.ic_b_help,
+.ic_b_sqlhelp {
+  @include pma-icon("help-circle", var(--#{$prefix}info));
+}
+
+.ic_s_info,
+.ic_b_tipp {
+  @include pma-icon("info", var(--#{$prefix}info));
+}
+
+.ic_s_notice {
+  @include pma-icon("alert-circle", var(--#{$prefix}info));
+}
+
+.ic_s_attention {
+  @include pma-icon("alert-triangle", var(--#{$prefix}warning));
+}
+
+.ic_s_error {
+  @include pma-icon("alert-octagon", var(--#{$prefix}danger));
+}
+
+.ic_s_cancel,
+.ic_s_cancel2 {
+  @include pma-icon("x-circle", var(--#{$prefix}danger));
+}
+
+.ic_s_really {
+  @include pma-icon("x-circle", var(--#{$prefix}danger));
+  width: 12px;
+  height: 12px;
+}
+
+.ic_s_okay,
+.ic_s_success {
+  @include pma-icon("check-circle", var(--#{$prefix}success));
+}
+
+// Visibility, Favorites & Misc
+.ic_b_favorite {
+  @include pma-icon("star", var(--#{$prefix}warning));
+}
+
+.ic_b_no_favorite {
+  @include pma-icon("star");
+  opacity: 0.4;
+}
+
+.ic_eye,
 .ic_show {
-  background-image: url('../img/visibility.svg');
+  @include pma-icon("eye");
 }
 
-.ic_window-new {
-  background-image: url('../img/windows.svg');
+.ic_eye_grey {
+  @include pma-icon("eye");
+  opacity: 0.4;
 }
 
-.ic_ajax_clock_small {
-  background-image: url('../img/ajax_clock_small.gif');
+.ic_hide {
+  @include pma-icon("eye-off");
+}
+
+.ic_lightbulb {
+  @include pma-icon("sun", var(--#{$prefix}warning));
+}
+
+.ic_lightbulb_off {
+  @include pma-icon("sun");
+  opacity: 0.4;
+}
+
+.ic_play {
+  @include pma-icon("play");
+}
+
+.ic_pause {
+  @include pma-icon("pause");
+}
+
+.ic_item {
+  @include pma-icon("circle");
+  width: 8px;
+  height: 8px;
+}
+
+.ic_new_data,
+.ic_new_data_hovered,
+.ic_new_data_selected,
+.ic_new_data_selected_hovered {
+  @include pma-icon("file-text");
+}
+
+.ic_new_struct,
+.ic_new_struct_hovered,
+.ic_new_struct_selected,
+.ic_new_struct_selected_hovered {
+  @include pma-icon("layout");
 }
 
 .ic_s_partialtext {
-  background-image: url('../img/s_partialtext.png');
+  @include pma-icon("align-left");
 }
 
 .ic_s_fulltext {
-  background-image: url('../img/s_fulltext.png');
+  @include pma-icon("align-justify");
 }
 
-.ic_user {
-  background-image: url("../img/user.svg");
+// Disabled variants
+.ic_bd_browse,
+.ic_bd_sbrowse {
+  @include pma-icon("table");
+  opacity: 0.35;
 }
 
-[data-bs-theme="dark"] .ic_user {
-  background-image: url("../img/dark/user.svg");
+.ic_bd_deltbl,
+.ic_bd_drop {
+  @include pma-icon("trash-2");
+  opacity: 0.35;
+}
+
+.ic_bd_edit {
+  @include pma-icon("edit-2");
+  opacity: 0.35;
+}
+
+.ic_bd_empty {
+  @include pma-icon("delete");
+  opacity: 0.35;
+}
+
+.ic_bd_export {
+  @include pma-icon("upload");
+  opacity: 0.35;
+}
+
+.ic_bd_firstpage {
+  @include pma-icon("chevrons-left");
+  opacity: 0.35;
+}
+
+.ic_bd_lastpage {
+  @include pma-icon("chevrons-right");
+  opacity: 0.35;
+}
+
+.ic_bd_prevpage {
+  @include pma-icon("chevron-left");
+  opacity: 0.35;
+}
+
+.ic_bd_nextpage {
+  @include pma-icon("chevron-right");
+  opacity: 0.35;
+}
+
+.ic_bd_ftext {
+  @include pma-icon("file-text");
+  opacity: 0.35;
+}
+
+.ic_bd_index {
+  @include pma-icon("list");
+  opacity: 0.35;
+}
+
+.ic_bd_insrow {
+  @include pma-icon("file-plus");
+  opacity: 0.35;
+}
+
+.ic_bd_primary {
+  @include pma-icon("key");
+  opacity: 0.35;
+}
+
+.ic_bd_routine_add {
+  @include pma-icon("plus-circle");
+  opacity: 0.35;
+}
+
+.ic_bd_select {
+  @include pma-icon("search");
+  opacity: 0.35;
+}
+
+.ic_bd_spatial {
+  @include pma-icon("map-pin");
+  opacity: 0.35;
+}
+
+.ic_bd_unique {
+  @include pma-icon("hash");
+  opacity: 0.35;
+}
+
+// Animated loading spinner (keep as image, not mask)
+.ic_ajax_clock_small {
+  background-image: $loading-icon-url;
 }

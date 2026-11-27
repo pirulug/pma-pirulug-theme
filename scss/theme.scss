@@ -2,6 +2,9 @@
 // @import "0-functions/functions";
 @import "../node_modules/bootstrap/scss/_functions";
 
+// Fonts
+@import "1-variables/fonts";
+
 // Variables
 @import "1-variables/variables";
 @import "1-variables/variables-dark";
@@ -35,4 +38,3 @@
 
 // Theme styles
 @import "7-hacks/hack";
-@import "7-hacks/icons";

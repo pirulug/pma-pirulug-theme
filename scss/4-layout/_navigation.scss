@@ -374,19 +374,24 @@ li.fast_filter {
 
 // Resize handler
 #pma_navigation_resizer {
-  width: 1px !important;
+  width: 3px !important;
   height: 100%;
-  background-color: rgba($black, 0.125);
+  background-color: transparent;
   cursor: col-resize;
   position: fixed;
   top: 0;
-  left: 240px;
+  left: $navigation-width;
   z-index: 801;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background-color: rgba(var(--#{$prefix}primary-rgb), 0.5);
+  }
 }
 
 #pma_navigation_collapser {
-  width: 20px;
-  height: 22px;
+  width: 22px;
+  height: 24px;
   line-height: 22px;
   background: var(--#{$prefix}tertiary-bg);
   color: var(--#{$prefix}body-color);
@@ -398,6 +403,14 @@ li.fast_filter {
   cursor: pointer;
   z-index: 800;
   border: 1px solid var(--#{$prefix}border-color);
+  border-bottom-right-radius: $border-radius-sm;
+  transition: background-color 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    background: var(--#{$prefix}primary);
+    color: $white;
+    border-color: var(--#{$prefix}primary);
+  }
 }
 
 // Quick warp links
@@ -475,12 +488,15 @@ li.fast_filter {
   }
 
   .drop_button {
-    padding: 0.3em;
+    padding: 0.3em 0.65em;
     border: 1px solid var(--#{$prefix}border-color);
-    border-radius: 0.3em;
-    background: var(--#{$prefix}tertiary-bg);
+    border-radius: $border-radius-sm;
+    background: var(--#{$prefix}body-bg);
     color: var(--#{$prefix}body-color);
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
     cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
   }
 }
 
@@ -512,25 +528,25 @@ li.fast_filter {
         &.activePointer,
         &.selected {
           color: $body-emphasis-color-dark;
-          background-color: rgba(var(--#{$prefix}primary-rgb), 0.25);
+          background-color: rgba(var(--#{$prefix}primary-rgb), 0.22);
         }
       }
 
       div {
         &.block {
           i {
-            border-left: 1px solid rgba(255, 255, 255, 0.2);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            border-left: 1px solid rgba(255, 255, 255, 0.18);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.18);
           }
 
           b {
-            border-left: 1px solid rgba(255, 255, 255, 0.2);
+            border-left: 1px solid rgba(255, 255, 255, 0.18);
           }
         }
       }
 
       .list_container {
-        border-left: 1px solid rgba(255, 255, 255, 0.2);
+        border-left: 1px solid rgba(255, 255, 255, 0.18);
       }
 
       .last>.list_container {
@@ -543,14 +559,15 @@ li.fast_filter {
         &:hover {
           .drop_button {
             background: $primary;
+            border-color: $primary;
             color: $white;
           }
         }
 
         ul {
-          background: $body-bg-dark;
+          background: $body-secondary-bg-dark;
           border: 1px solid $border-color-dark;
-          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+          box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
         }
 
         li {
@@ -561,8 +578,9 @@ li.fast_filter {
       }
 
       .drop_button {
-        @extend .btn;
-        @extend .btn-primary;
+        background: $body-secondary-bg-dark;
+        border-color: $border-color-dark;
+        color: $body-color-dark;
       }
     }
   }

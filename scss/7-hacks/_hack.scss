@@ -2,6 +2,8 @@ body {
   background: $body-bg-alt;
   color: $body-color;
   font-size: $font-size-base;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 @if $enable-dark-mode {
@@ -15,4 +17,93 @@ body {
 
 .active .pr-check {
   display: block !important;
+}
+
+// Refined scrollbars
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(var(--#{$prefix}body-color-rgb), 0.25) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--#{$prefix}body-color-rgb), 0.22);
+  border-radius: 999px;
+
+  &:hover {
+    background: rgba(var(--#{$prefix}primary-rgb), 0.65);
+  }
+}
+
+// jQuery UI adaptation for light & dark mode
+.ui-widget-content {
+  background: var(--#{$prefix}body-bg) !important;
+  color: var(--#{$prefix}body-color) !important;
+  border-color: var(--#{$prefix}border-color) !important;
+
+  a {
+    color: var(--#{$prefix}link-color);
+  }
+}
+
+.ui-widget-header {
+  background: var(--#{$prefix}tertiary-bg) !important;
+  color: var(--#{$prefix}emphasis-color) !important;
+  border-color: var(--#{$prefix}border-color) !important;
+}
+
+.ui-dialog {
+  box-shadow: $box-shadow-lg;
+  border-radius: $border-radius;
+  overflow: hidden;
+
+  .ui-dialog-titlebar {
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid var(--#{$prefix}border-color);
+  }
+
+  .ui-dialog-buttonpane {
+    background: var(--#{$prefix}tertiary-bg) !important;
+    border-top: 1px solid var(--#{$prefix}border-color) !important;
+  }
+}
+
+.ui-state-default,
+.ui-widget-content .ui-state-default,
+.ui-widget-header .ui-state-default {
+  background: var(--#{$prefix}secondary-bg) !important;
+  border-color: var(--#{$prefix}border-color) !important;
+  color: var(--#{$prefix}body-color) !important;
+}
+
+.ui-state-hover,
+.ui-widget-content .ui-state-hover,
+.ui-widget-header .ui-state-hover,
+.ui-state-focus,
+.ui-widget-content .ui-state-focus,
+.ui-widget-header .ui-state-focus {
+  background: var(--#{$prefix}tertiary-bg) !important;
+  border-color: var(--#{$prefix}primary) !important;
+  color: var(--#{$prefix}emphasis-color) !important;
+}
+
+.ui-state-active,
+.ui-widget-content .ui-state-active,
+.ui-widget-header .ui-state-active {
+  background: var(--#{$prefix}primary) !important;
+  border-color: var(--#{$prefix}primary) !important;
+  color: $white !important;
+}
+
+.ui-widget-overlay {
+  background: rgba($black, 0.55) !important;
+  opacity: 1 !important;
 }

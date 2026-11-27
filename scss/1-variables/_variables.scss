@@ -324,14 +324,14 @@ $theme-colors: (
 $primary-100: tint-color($primary, 80%) !default;
 $primary-200: tint-color($primary, 60%) !default;
 $primary-300: tint-color($primary, 40%) !default;
-$blue-400: tint-color($primary, 20%) !default;
+$primary-400: tint-color($primary, 20%) !default;
 $primary-500: $primary !default;
 $primary-600: shade-color($primary, 20%) !default;
 $primary-700: shade-color($primary, 40%) !default;
 $primary-800: shade-color($primary, 60%) !default;
 $primary-900: shade-color($primary, 80%) !default;
 
-$cyans: (
+$primaries: (
   "primary-100": $primary-100,
   "primary-200": $primary-200,
   "primary-300": $primary-300,
@@ -561,8 +561,8 @@ $aspect-ratios: (
 
 // scss-docs-start font-variables
 // stylelint-disable value-keyword-case
-$font-family-sans-serif: "Nunito", sans-serif !default;
-$font-family-monospace: "Fira Code", monospace !default;
+$font-family-sans-serif: "Google Sans Code Variable", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !default;
+$font-family-monospace: "Google Sans Code Variable", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace !default;
 // stylelint-enable value-keyword-case
 $font-family-base: var(--#{$prefix}font-sans-serif) !default;
 $font-family-code: var(--#{$prefix}font-monospace) !default;
@@ -669,30 +669,30 @@ $mark-bg: $yellow-100 !default;
 // scss-docs-end type-variables
 
 // Tables
-$table-cell-padding-y: 0.5rem;
-$table-cell-padding-x: 0.5rem;
+$table-cell-padding-y: 0.45rem;
+$table-cell-padding-x: 0.6rem;
 $table-cell-padding-y-sm: 0.25rem;
-$table-cell-padding-x-sm: 0.25rem;
+$table-cell-padding-x-sm: 0.35rem;
 
-$table-cell-vertical-align: top;
+$table-cell-vertical-align: middle;
 
 $table-color: var(--#{$prefix}body-color);
 $table-bg: var(--#{$prefix}body-bg);
-$table-accent-bg: var(--#{$prefix}body-bg);
+$table-accent-bg: transparent;
 
-$table-th-font-weight: null;
+$table-th-font-weight: $font-weight-semibold;
 
 $table-striped-color: $table-color;
-$table-striped-bg-factor: 0.05;
-$table-striped-bg: rgba($primary, $table-striped-bg-factor);
+$table-striped-bg-factor: 0.025;
+$table-striped-bg: rgba(var(--#{$prefix}body-color-rgb), $table-striped-bg-factor);
 
 $table-active-color: $table-color;
-$table-active-bg-factor: 0.1;
-$table-active-bg: rgba($primary, $table-active-bg-factor);
+$table-active-bg-factor: 0.14;
+$table-active-bg: rgba(var(--#{$prefix}primary-rgb), $table-active-bg-factor);
 
 $table-hover-color: $table-color;
-$table-hover-bg-factor: 0.075;
-$table-hover-bg: rgba($primary, $table-hover-bg-factor);
+$table-hover-bg-factor: 0.08;
+$table-hover-bg: rgba(var(--#{$prefix}primary-rgb), $table-hover-bg-factor);
 
 $table-border-factor: 0.1;
 $table-border-width: var(--#{$prefix}border-width);
@@ -734,7 +734,7 @@ $placeholder-opacity-min: 0.2 !default;
 
 // Cards
 $card-border-width: $border-width !default;
-$card-cap-bg: var(--#{$prefix}body-color-rgb) !default;
+$card-cap-bg: var(--#{$prefix}tertiary-bg) !default;
 
 // Accordion
 

@@ -1,18 +1,21 @@
-// table {
-//   background-color: $body-bg;
-// }
+.table {
+  --#{$prefix}table-bg: var(--#{$prefix}body-bg);
+
+  > thead > tr > th {
+    background-color: var(--#{$prefix}tertiary-bg);
+    border-bottom: 2px solid var(--#{$prefix}border-color);
+    font-weight: $font-weight-semibold;
+    white-space: nowrap;
+  }
+
+  > tbody > tr {
+    transition: background-color 0.12s ease-in-out;
+  }
+}
 
 @media only screen and (min-width: 768px) {
   .table th.position-sticky {
     top: 96px;
+    z-index: 2;
   }
 }
-
-// Dark Mode
-// @if $enable-dark-mode {
-//   @include color-mode(dark) {
-//     table {
-//       background-color: $body-bg-dark;
-//     }
-//   }
-// }

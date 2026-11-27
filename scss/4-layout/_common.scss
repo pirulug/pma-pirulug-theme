@@ -9,7 +9,7 @@
 button.mult_submit,
 .checkall_box + label {
   text-decoration: none;
-  color: #235a81;
+  color: var(--#{$prefix}link-color);
   cursor: pointer;
   outline: none;
 }
@@ -18,13 +18,13 @@ button.mult_submit {
   &:hover,
   &:focus {
     text-decoration: underline;
-    color: #235a81;
+    color: var(--#{$prefix}link-hover-color);
   }
 }
 
 .checkall_box + label:hover {
   text-decoration: underline;
-  color: #235a81;
+  color: var(--#{$prefix}link-hover-color);
 }
 
 #navbarDropdown > img {
@@ -43,49 +43,31 @@ textarea {
 
 .pma-fieldset {
   margin-top: 1em;
-  border-radius: 4px 4px 0 0;
-  border: none;
-  padding: 0.5em;
-  background: #eee;
+  border-radius: $border-radius $border-radius 0 0;
+  border: 1px solid var(--#{$prefix}border-color);
+  padding: 0.75em;
+  background: var(--#{$prefix}body-bg);
 }
 
 .pma-fieldset {
   .pma-fieldset {
     margin: 0.8em;
-    border: none;
-    background: #e8e8e8;
+    border: 1px solid var(--#{$prefix}border-color);
+    background: var(--#{$prefix}tertiary-bg);
   }
 
   legend {
     float: none;
-    font-weight: bold;
-    color: #444;
-    padding: 5px 10px;
-    border-radius: 2px;
-    border: none;
-    background-color: $white;
+    font-weight: $font-weight-semibold;
+    color: var(--#{$prefix}emphasis-color);
+    padding: 4px 10px;
+    border-radius: $border-radius-sm;
+    border: 1px solid var(--#{$prefix}border-color);
+    background-color: var(--#{$prefix}tertiary-bg);
     max-width: 100%;
-    box-shadow: 3px 3px 15px #bbb;
+    box-shadow: $box-shadow-sm;
     width: initial;
     font-size: 0.95em;
-  }
-}
-
-// Dark Mode
-@if $enable-dark-mode {
-  @include color-mode(dark) {
-    .pma-fieldset {
-      background: $body-bg-dark;
-      .pma-fieldset {
-        background: $body-bg-dark;
-      }
-
-      legend {
-        color: $body-color-dark;
-        background-color: $body-bg-dark;
-        box-shadow: 3px 3px 15px #000;
-      }
-    }
   }
 }
 
@@ -109,29 +91,25 @@ textarea {
 }
 
 div.tools {
-  padding: 0.2em;
+  padding: 0.35em 0.5em;
 
   a {
-    color: #3a7ead !important;
+    color: var(--#{$prefix}link-color) !important;
+
+    &:hover {
+      color: var(--#{$prefix}link-hover-color) !important;
+    }
   }
 
   margin-top: 0;
   margin-bottom: 0.5em;
   // avoid a thick line since this should be used under another fieldset
+  border: 1px solid var(--#{$prefix}border-color);
   border-top: 0;
   text-align: right;
   float: none;
   clear: both;
-  border-radius: 0 0 4px 4px;
-}
-
-// Dark Mode
-@if $enable-dark-mode {
-  @include color-mode(dark) {
-    div.tools {
-      @extend .bg-body-tertiary;
-    }
-  }
+  border-radius: 0 0 $border-radius $border-radius;
 }
 
 .pma-fieldset.tblFooters {
@@ -278,8 +256,11 @@ td .icon {
 }
 
 .confirmation {
-  color: $black;
-  background-color: pink;
+  color: var(--#{$prefix}danger-text-emphasis);
+  background-color: var(--#{$prefix}danger-bg-subtle);
+  border: 1px solid var(--#{$prefix}danger-border-subtle);
+  border-radius: $border-radius;
+  padding: 0.5rem 0.75rem;
 }
 
 // end messageboxes
@@ -289,75 +270,60 @@ td .icon {
 }
 
 .tblcomment {
-  font-size: 70%;
+  font-size: 75%;
   font-weight: normal;
-  color: #009;
+  color: var(--#{$prefix}secondary-color);
 }
 
 .tblHeaders {
-  font-weight: bold;
-  color: $black;
-  background: #d3dce3;
+  font-weight: $font-weight-semibold;
+  color: var(--#{$prefix}emphasis-color);
+  background: var(--#{$prefix}tertiary-bg);
 }
 
 div.tools,
 .tblFooters {
   font-weight: normal;
-  color: $black;
-  background: #d3dce3;
+  color: var(--#{$prefix}body-color);
+  background: var(--#{$prefix}tertiary-bg);
 }
 
-.tblHeaders a {
-  &:link,
-  &:active,
-  &:visited {
-    color: #00f;
-  }
-}
-
-div.tools a {
-  &:link,
-  &:visited,
-  &:active {
-    color: #00f;
-  }
-}
-
+.tblHeaders a,
+div.tools a,
 .tblFooters a {
   &:link,
   &:active,
   &:visited {
-    color: #00f;
+    color: var(--#{$prefix}link-color);
+  }
+
+  &:hover {
+    color: var(--#{$prefix}link-hover-color);
   }
 }
 
-.tblHeaders a:hover,
-div.tools a:hover,
-.tblFooters a:hover {
-  color: #f00;
-}
-
 .error {
-  border: 1px solid maroon !important;
+  border: 1px solid var(--#{$prefix}danger-border-subtle) !important;
   margin-left: 2px;
-  padding: 1px 2px;
-  color: $black;
-  background: pink;
+  padding: 2px 6px;
+  border-radius: $border-radius-sm;
+  color: var(--#{$prefix}danger-text-emphasis);
+  background: var(--#{$prefix}danger-bg-subtle);
 }
 
 // disabled text
 .disabled {
-  color: #666;
+  color: var(--#{$prefix}secondary-color);
 
   a {
     &:link,
     &:active,
     &:visited {
-      color: #666;
+      color: var(--#{$prefix}secondary-color);
     }
 
     &:hover {
-      color: #666;
+      color: var(--#{$prefix}secondary-color);
       text-decoration: none;
     }
   }
@@ -365,8 +331,8 @@ div.tools a:hover,
 
 tr.disabled td,
 td.disabled {
-  background-color: #f3f3f3;
-  color: #aaa;
+  background-color: var(--#{$prefix}tertiary-bg);
+  color: var(--#{$prefix}secondary-color);
 }
 
 .pre_wrap {
@@ -401,7 +367,10 @@ div.container.modal_form {
   margin: 0 auto;
   width: 30em;
   text-align: center;
-  background: $white;
+  background: var(--#{$prefix}body-bg);
+  color: var(--#{$prefix}body-color);
+  border: 1px solid var(--#{$prefix}border-color);
+  border-radius: $border-radius;
   z-index: 999;
 }
 
@@ -411,7 +380,7 @@ div#modalOverlay {
   left: 0;
   height: 100%;
   width: 100%;
-  background: $white;
+  background: rgba($black, 0.5);
   z-index: 900;
 }
 
@@ -527,7 +496,7 @@ div#tablestatistics table {
 #textSQLDUMP {
   width: 95%;
   height: 95%;
-  font-family: Consolas, "Courier New", Courier, monospace;
+  font-family: $font-family-monospace;
   font-size: 110%;
 }
 
@@ -698,12 +667,14 @@ div.tabLinks {
 .popupContent {
   display: none;
   position: absolute;
-  border: 1px solid #ccc;
+  border: 1px solid var(--#{$prefix}border-color);
   margin: 0;
-  padding: 3px;
-  background-color: $white;
+  padding: 6px;
+  background-color: var(--#{$prefix}body-bg);
+  color: var(--#{$prefix}body-color);
+  border-radius: $border-radius-sm;
   z-index: 2;
-  box-shadow: 2px 2px 3px #666;
+  box-shadow: $box-shadow;
 }
 
 div {
@@ -789,10 +760,12 @@ div#profilingchart {
 textarea {
   &#sqlquery {
     width: 100%;
-    border-radius: 4px;
-    border: 1px solid #aaa;
-    padding: 5px;
-    font-family: inherit;
+    border-radius: $border-radius;
+    border: 1px solid var(--#{$prefix}border-color);
+    background-color: var(--#{$prefix}body-bg);
+    color: var(--#{$prefix}body-color);
+    padding: 8px;
+    font-family: $font-family-monospace;
   }
 
   &#sql_query_edit {
@@ -825,12 +798,14 @@ textarea {
 
 #full_name_layer {
   position: absolute;
-  padding: 2px;
+  padding: 2px 6px;
   margin-top: -3px;
   z-index: 801;
-  border-radius: 3px;
-  border: solid 1px #888;
-  background: $white;
+  border-radius: $border-radius-sm;
+  border: solid 1px var(--#{$prefix}border-color);
+  background: var(--#{$prefix}body-bg);
+  color: var(--#{$prefix}body-color);
+  box-shadow: $box-shadow-sm;
 }
 
 #body_browse_foreigners {
@@ -1035,23 +1010,14 @@ select.invalid_value,
   display: inline;
   left: 0;
   right: 0;
-  background-image: url("../img/ajax_clock_small.gif");
+  background-image: $loading-icon-url;
   background-repeat: no-repeat;
   background-position: 2%;
-  border: 1px solid #e2b709;
-  background-color: #ffe57e;
-  border-radius: 5px;
-  box-shadow: 0 5px 90px #888;
-}
-
-// Dark Mode
-@if $enable-dark-mode {
-  @include color-mode(dark) {
-    .ajax_notification {
-      color: #000;
-      box-shadow: 0 5px 90px #000;
-    }
-  }
+  border: 1px solid var(--#{$prefix}warning-border-subtle);
+  background-color: var(--#{$prefix}warning-bg-subtle);
+  color: var(--#{$prefix}warning-text-emphasis);
+  border-radius: $border-radius;
+  box-shadow: $box-shadow-lg;
 }
 
 #loading_parent {
@@ -1637,10 +1603,12 @@ input#auto_increment_opt {
 }
 
 .cList {
-  background: #eee;
-  border: solid 1px #999;
+  background: var(--#{$prefix}body-bg);
+  color: var(--#{$prefix}body-color);
+  border: solid 1px var(--#{$prefix}border-color);
+  border-radius: $border-radius-sm;
   position: absolute;
-  box-shadow: 0 0.2em 0.5em #333;
+  box-shadow: $box-shadow;
   margin-left: 75%;
   right: 0;
   max-width: 100%;
@@ -1652,7 +1620,7 @@ input#auto_increment_opt {
     white-space: nowrap;
 
     &:hover {
-      background: #ddd;
+      background: var(--#{$prefix}tertiary-bg);
       cursor: pointer;
     }
 
@@ -1757,15 +1725,18 @@ input#auto_increment_opt {
   position: absolute;
 
   input[type="text"] {
-    background: $white;
+    background: var(--#{$prefix}body-bg);
+    color: var(--#{$prefix}body-color);
     height: 100%;
     margin: 0;
     padding: 0;
   }
 
   .edit_area {
-    background: $white;
-    border: 1px solid #999;
+    background: var(--#{$prefix}body-bg);
+    color: var(--#{$prefix}body-color);
+    border: 1px solid var(--#{$prefix}border-color);
+    border-radius: $border-radius-sm;
     min-width: 10em;
     padding: 0.3em 0.5em;
 
@@ -1776,7 +1747,7 @@ input#auto_increment_opt {
   }
 
   .cell_edit_hint {
-    color: #555;
+    color: var(--#{$prefix}secondary-color);
     font-size: 0.8em;
     margin: 0.3em 0.2em;
   }
@@ -1789,24 +1760,24 @@ input#auto_increment_opt {
   }
 
   .edit_box_posting {
-    background: $white url("../img/ajax_clock_small.gif") no-repeat right center;
+    background: var(--#{$prefix}body-bg) $loading-icon-url no-repeat right center;
     padding-right: 1.5em;
   }
 
   .edit_area_loading {
-    background: $white url("../img/ajax_clock_small.gif") no-repeat center;
+    background: var(--#{$prefix}body-bg) $loading-icon-url no-repeat center;
     height: 10em;
   }
 
   .goto_link {
-    background: #eee;
-    color: #555;
+    background: var(--#{$prefix}tertiary-bg);
+    color: var(--#{$prefix}body-color);
     padding: 0.2em 0.3em;
   }
 }
 
 .saving_edited_data {
-  background: url("../img/ajax_clock_small.gif") no-repeat left;
+  background: $loading-icon-url no-repeat left;
   padding-left: 20px;
 }
 
@@ -2064,7 +2035,7 @@ table.show_create {
   .message,
   .query_input {
     position: relative;
-    font-family: Monaco, Consolas, monospace;
+    font-family: $font-family-monospace;
     cursor: text;
     margin: 0 10px 0.2em 1.4em;
   }
@@ -2341,17 +2312,17 @@ table.show_create {
       }
 
       .message {
-        border-bottom: solid 1px #ccc;
-      }
+        border-bottom: solid 1px $border-color-dark;
 
-      .message {
         .action_content {
-          background: #ccc;
-          border: solid 1px #aaa;
+          background: $body-tertiary-bg-dark;
+          border: solid 1px $border-color-dark;
+          color: $body-color-dark;
         }
 
         .text {
-          background: $white;
+          background: $body-secondary-bg-dark;
+          color: $body-color-dark;
         }
 
         .bookmark_label {
@@ -2360,14 +2331,14 @@ table.show_create {
       }
 
       .mid_layer {
-        background: #666;
+        background: rgba($black, 0.5);
       }
 
       .card {
-        border-left: solid 1px #999;
+        border-left: solid 1px $border-color-dark;
 
         &.show {
-          box-shadow: -2px 1px 4px -1px #999;
+          box-shadow: -2px 1px 8px rgba(0, 0, 0, 0.5);
         }
       }
     }
@@ -2472,10 +2443,10 @@ table.show_create {
 // Code mirror console style
 .cm-s-pma {
   .CodeMirror-code {
-    font-family: Monaco, Consolas, monospace;
+    font-family: $font-family-monospace;
 
     pre {
-      font-family: Monaco, Consolas, monospace;
+      font-family: $font-family-monospace;
     }
   }
 
@@ -2685,21 +2656,21 @@ th {
   }
 
   &.headerSortUp .sorticon {
-    background-image: url("../img/sort-desc.svg");
+    background-image: url("../img/s_desc.png");
   }
 
   &.headerSortDown {
     &:hover .sorticon {
-      background-image: url("../img/sort-desc.svg");
+      background-image: url("../img/s_desc.png");
     }
 
     .sorticon {
-      background-image: url("../img/sort-asc.svg");
+      background-image: url("../img/s_asc.png");
     }
   }
 
   &.headerSortUp:hover .sorticon {
-    background-image: url("../img/sort-asc.svg");
+    background-image: url("../img/s_asc.png");
   }
 }
 

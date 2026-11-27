@@ -4,8 +4,10 @@ $textarea-rows: 15;
 .CodeMirror {
   height: 20rem;
   direction: ltr;
-  border: $card-border-width solid $card-border-color;
-  background-color: #1e1e1e;
+  border: $card-border-width solid var(--#{$prefix}border-color);
+  background-color: var(--#{$prefix}body-bg);
+  color: var(--#{$prefix}body-color);
+  font-family: $font-family-monospace;
 
   @include border-radius($card-border-radius);
 }
@@ -26,7 +28,7 @@ $textarea-rows: 15;
 .insertRowTable .CodeMirror {
   min-height: ceil($textarea-rows * 0.6em);
   min-width: ceil($textarea-cols * 0.6em);
-  border: 1px solid #a9a9a9;
+  border: 1px solid var(--#{$prefix}border-color);
 }
 
 #pma_console .CodeMirror-gutters {
@@ -35,85 +37,167 @@ $textarea-rows: 15;
 }
 
 .CodeMirror-gutters {
-  border-right: solid 1px #2b2b2b;
-  background-color: #202020;
+  border-right: solid 1px var(--#{$prefix}border-color);
+  background-color: var(--#{$prefix}tertiary-bg);
+}
+
+.CodeMirror-linenumber {
+  color: var(--#{$prefix}secondary-color);
 }
 
 .CodeMirror-cursor {
-  border-left: 1px solid $body-color-dark;
+  border-left: 1px solid var(--#{$prefix}body-color);
 }
 
+.CodeMirror-selected {
+  background: rgba(var(--#{$prefix}primary-rgb), 0.18) !important;
+}
+
+// Light mode SQL syntax highlighting
 span {
-  &.cm-meta {
-    color: #569cd6;
-  }
+  &.cm-meta,
   &.cm-keyword,
-  &.cm-statement-verb {
-    color: #569cd6;
+  &.cm-statement-verb,
+  &.cm-atom,
+  &.cm-tag,
+  &.cm-builtin {
+    color: #005cc5;
   }
-  &.cm-def {
-    color: #9cdcfe;
+  &.cm-def,
+  &.cm-variable-2,
+  &.cm-property,
+  &.cm-attribute {
+    color: #0369a1;
   }
   &.cm-variable {
-    color: #ddd6a3;
-  }
-  &.cm-variable-2 {
-    color: #9cdcfe;
+    color: #6f42c1;
   }
   &.cm-variable-3,
   &.cm-type {
-    color: #a9b7c6;
+    color: #22863a;
   }
-  &.cm-property {
-    color: #9cdcfe;
+  &.cm-operator,
+  &.cm-bracket {
+    color: #24292e;
   }
-  &.cm-operator {
-    color: #d4d4d4;
-  }
-  &.cm-string {
-    color: #ce9178;
+  &.cm-string,
+  &.cm-mysql-string {
+    color: #b45309;
   }
   &.cm-string-2 {
-    color: #6a8759;
-  }
-  &.cm-mysql-string {
-    color: #008000;
+    color: #15803d;
   }
   &.cm-mysql-word {
-    color: white;
+    color: var(--#{$prefix}body-color);
   }
   &.cm-comment {
-    color: #6a9955;
+    color: #6a737d;
+    font-style: italic;
   }
   &.cm-link {
-    color: #287bde;
-  }
-  &.cm-atom {
-    color: #569cd6;
+    color: #0366d6;
   }
   &.cm-error {
-    color: #bc3f3c;
-  }
-  &.cm-tag {
-    color: #569cd6;
-  }
-  &.cm-attribute {
-    color: #9cdcfe;
+    color: #cb2431;
   }
   &.cm-qualifier {
-    color: #d7ba7d;
-  }
-  &.cm-bracket {
-    color: #d4d4d4;
+    color: #6f42c1;
   }
   &.cm-number {
-    color: #b5cea8;
-  }
-  &.cm-builtin {
-    color: #569cd6;
+    color: #005cc5;
   }
   &.cm-separator {
-    color: fuchsia;
+    color: $primary;
+  }
+}
+
+@if $enable-dark-mode {
+  @include color-mode(dark) {
+    .CodeMirror {
+      background-color: #18181b;
+      color: $body-color-dark;
+      border-color: $border-color-dark;
+    }
+
+    .CodeMirror-gutters {
+      border-right: solid 1px $border-color-dark;
+      background-color: #202024;
+    }
+
+    .CodeMirror-cursor {
+      border-left: 1px solid $body-emphasis-color-dark;
+    }
+
+    .CodeMirror-hints {
+      background: $body-secondary-bg-dark;
+      border-color: $border-color-dark;
+      color: $body-color-dark;
+
+      li.CodeMirror-hint {
+        color: $body-color-dark;
+      }
+
+      li.CodeMirror-hint-active {
+        background: $primary;
+        color: $white;
+      }
+    }
+
+    span {
+      &.cm-meta,
+      &.cm-keyword,
+      &.cm-statement-verb,
+      &.cm-atom,
+      &.cm-tag,
+      &.cm-builtin {
+        color: #569cd6;
+      }
+      &.cm-def,
+      &.cm-variable-2,
+      &.cm-property,
+      &.cm-attribute {
+        color: #9cdcfe;
+      }
+      &.cm-variable {
+        color: #ddd6a3;
+      }
+      &.cm-variable-3,
+      &.cm-type {
+        color: #4ec9b0;
+      }
+      &.cm-operator,
+      &.cm-bracket {
+        color: #d4d4d4;
+      }
+      &.cm-string {
+        color: #ce9178;
+      }
+      &.cm-string-2,
+      &.cm-mysql-string {
+        color: #6a9955;
+      }
+      &.cm-mysql-word {
+        color: $body-emphasis-color-dark;
+      }
+      &.cm-comment {
+        color: #7c858f;
+      }
+      &.cm-link {
+        color: #4ea1ff;
+      }
+      &.cm-error {
+        color: #f87171;
+      }
+      &.cm-qualifier {
+        color: #d7ba7d;
+      }
+      &.cm-number {
+        color: #b5cea8;
+      }
+      &.cm-separator {
+        color: #ff4d88;
+      }
+    }
   }
 }
 
@@ -124,7 +208,7 @@ span {
 .autocomplete-column-hint {
   display: inline-block;
   float: right;
-  color: #666;
+  color: var(--#{$prefix}secondary-color);
   margin-left: 1em;
 }
 
@@ -135,9 +219,12 @@ span {
 .CodeMirror-lint-tooltip {
   z-index: 200;
   font-family: inherit;
+  background-color: var(--#{$prefix}body-bg);
+  color: var(--#{$prefix}body-color);
+  border-color: var(--#{$prefix}border-color);
 
   code {
-    font-family: monospace;
+    font-family: $font-family-monospace;
     font-weight: bold;
   }
 }

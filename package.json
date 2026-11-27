@@ -1,16 +1,19 @@
 {
   "name": "pma-pirulug-theme",
-  "version": "0.0.2",
+  "version": "1.1.0",
   "description": "A modern dark and light theme for phpMyAdmin",
   "author": "Pirulug",
   "license": "MIT",
   "scripts": {
-    "build": "sass scss:css && sass scss:../../public/themes/pma-pirulug-theme/css",
-    "build:compile": "sass scss:css --style=compressed && sass scss:../../public/themes/pma-pirulug-theme/css --style=compressed",
-    "watch": "sass --watch --style=compressed scss:css"
+    "build": "sass --quiet-deps --silence-deprecation=import,global-builtin,color-functions,if-function scss:css && rtlcss css/theme.css css/theme.rtl.css",
+    "build:compile": "sass --style=compressed --quiet-deps --silence-deprecation=import,global-builtin,color-functions,if-function scss:css && rtlcss css/theme.css css/theme.rtl.css",
+    "watch": "sass --watch --quiet-deps --silence-deprecation=import,global-builtin,color-functions,if-function scss:css"
   },
-  "dependencies": {
+  "devDependencies": {
+    "@fontsource-variable/google-sans-code": "^5.3.2",
+    "@fontsource-variable/nunito": "^5.3.0",
     "bootstrap": "^5.3.3",
+    "rtlcss": "^4.3.0",
     "sass": "^1.80.2"
   }
 }
