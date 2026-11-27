@@ -2,3 +2,46 @@ select#fieldsSelect,
 textarea#sqlquery {
   height: 20rem;
 }
+
+// Consistent accent for checkboxes & radios
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--#{$prefix}primary);
+  cursor: pointer;
+}
+
+// Unified modern styling for inputs/selects (including legacy PMA forms without Bootstrap classes)
+input[type="text"],
+input[type="password"],
+input[type="number"],
+input[type="email"],
+input[type="search"],
+input[type="url"],
+select,
+textarea {
+  &:not(.form-control):not(.form-select):not(.form-check-input):not(.btn) {
+    background-color: var(--#{$prefix}body-bg);
+    color: var(--#{$prefix}body-color);
+    border: 1px solid var(--#{$prefix}border-color);
+    border-radius: $border-radius-sm;
+    padding: 0.3rem 0.55rem;
+    font-size: $font-size-base;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+    &:focus {
+      outline: none;
+      border-color: var(--#{$prefix}primary);
+      box-shadow: 0 0 0 3px rgba(var(--#{$prefix}primary-rgb), 0.18);
+    }
+  }
+}
+
+.form-control,
+.form-select {
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+  &:focus {
+    border-color: var(--#{$prefix}primary);
+    box-shadow: 0 0 0 3px rgba(var(--#{$prefix}primary-rgb), 0.18);
+  }
+}

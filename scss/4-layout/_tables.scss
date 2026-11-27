@@ -1,21 +1,171 @@
 .table {
   --#{$prefix}table-bg: var(--#{$prefix}body-bg);
+  border-color: var(--#{$prefix}border-color);
 
   > thead > tr > th {
     background-color: var(--#{$prefix}tertiary-bg);
     border-bottom: 2px solid var(--#{$prefix}border-color);
     font-weight: $font-weight-semibold;
+    font-size: $font-size-sm;
+    letter-spacing: 0.01em;
+    color: var(--#{$prefix}emphasis-color);
     white-space: nowrap;
+    padding-top: 0.55rem;
+    padding-bottom: 0.55rem;
   }
 
   > tbody > tr {
     transition: background-color 0.12s ease-in-out;
+
+    > td {
+      vertical-align: middle;
+
+      a {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        padding: 0.15rem 0.35rem;
+        border-radius: $border-radius-sm;
+        transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+
+        &:hover {
+          background-color: rgba(var(--#{$prefix}primary-rgb), 0.08);
+          text-decoration: none;
+        }
+      }
+    }
   }
+}
+
+// Color-coded action links (icon + text share the exact same color)
+@mixin pma-action-color($icon-selectors, $light-color, $dark-color, $disabled-selectors: ()) {
+  $selectors: ();
+  @each $ic in $icon-selectors {
+    $selectors: append($selectors, ".table tbody td a:has(.#{$ic})", comma);
+    $selectors: append($selectors, "button.mult_submit:has(.#{$ic})", comma);
+    $selectors: append($selectors, ".card-body a:has(.#{$ic})", comma);
+    $selectors: append($selectors, ".card-body button:has(.#{$ic})", comma);
+  }
+  @each $ic in $disabled-selectors {
+    $selectors: append($selectors, ".table tbody td a:has(.#{$ic})", comma);
+    $selectors: append($selectors, ".table tbody td span.text-nowrap:has(.#{$ic})", comma);
+  }
+
+  #{$selectors} {
+    --pma-action-color: #{$light-color};
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.15rem 0.35rem;
+    border-radius: $border-radius-sm;
+    font-weight: $font-weight-medium;
+    color: var(--pma-action-color) !important;
+    background-color: transparent;
+    border: none;
+    text-decoration: none;
+    transition: background-color 0.15s ease, opacity 0.15s ease;
+
+    .text-nowrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: inherit;
+    }
+
+    .icon {
+      background-color: currentColor !important;
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: var(--pma-action-color) !important;
+      background-color: color-mix(in srgb, var(--pma-action-color) 12%, transparent);
+      text-decoration: none !important;
+    }
+  }
+
+  @if length($disabled-selectors) > 0 {
+    $dis-sel: ();
+    @each $ic in $disabled-selectors {
+      $dis-sel: append($dis-sel, ".table tbody td a:has(.#{$ic})", comma);
+      $dis-sel: append($dis-sel, ".table tbody td span.text-nowrap:has(.#{$ic})", comma);
+    }
+
+    #{$dis-sel} {
+      opacity: 0.42;
+
+      .icon {
+        opacity: 1 !important;
+      }
+
+      &:hover,
+      &:focus-visible {
+        opacity: 0.65;
+      }
+    }
+  }
+
+  @if $enable-dark-mode {
+    @include color-mode(dark) {
+      #{$selectors} {
+        --pma-action-color: #{$dark-color};
+      }
+    }
+  }
+}
+
+// Examinar (Browse) - Sky Blue
+@include pma-action-color((ic_b_browse, ic_b_sbrowse), #0284c7, #38bdf8, (ic_bd_browse, ic_bd_sbrowse));
+
+// Estructura (Structure / Props) - Violet
+@include pma-action-color((ic_b_props, ic_b_engine), #7c3aed, #a78bfa);
+
+// Buscar (Search) - Teal
+@include pma-action-color((ic_b_select, ic_b_search), #0d9488, #2dd4bf, (ic_bd_select));
+
+// Editar (Edit / Rename) - Blue
+@include pma-action-color((ic_b_edit, ic_b_inline_edit, ic_b_rename), #2563eb, #60a5fa, (ic_bd_edit));
+
+// Insertar / Copiar / Crear vista (Insert / Copy / Add) - Emerald Green
+@include pma-action-color((ic_b_insrow, ic_b_table_add, ic_b_column_add, ic_b_newtbl, ic_b_usradd, ic_b_view_add), #16a34a, #4ade80, (ic_bd_insrow));
+
+// Vaciar (Empty / Truncate) - Amber
+@include pma-action-color((ic_b_empty), #d97706, #fbbf24, (ic_bd_empty));
+
+// Eliminar / Borrar (Drop / Delete) - Red
+@include pma-action-color((ic_b_drop, ic_b_deltbl, ic_col_drop, ic_b_usrdrop), #dc2626, #f87171, (ic_bd_drop, ic_bd_deltbl));
+
+// Exportar / Importar (Export / Import) - Indigo
+@include pma-action-color((ic_b_export, ic_b_tblexport, ic_b_import, ic_b_tblimport), #4f46e5, #818cf8, (ic_bd_export));
+
+// Imprimir (Print) - Rose/Pink
+@include pma-action-color((ic_b_print), #db2777, #f472b6);
+
+// Mostrar gráfico (Chart / Statistics) - Cyan
+@include pma-action-color((ic_b_chart, ic_b_dbstatistics), #0891b2, #22d3ee);
+
+// Spacing between multiple action buttons in "With selected" bar
+button.mult_submit {
+  margin-right: 0.35rem;
+}
+
+// Tabular numerals for aligned numbers, counts, and sizes
+.value,
+.valueHeader,
+td.text-end,
+td.text-monospace {
+  font-variant-numeric: tabular-nums;
+}
+
+.table-responsive,
+.table-responsive-md {
+  border-radius: $border-radius;
 }
 
 @media only screen and (min-width: 768px) {
   .table th.position-sticky {
     top: 96px;
     z-index: 2;
+    backdrop-filter: blur(8px);
   }
 }

@@ -1,10 +1,30 @@
 .card {
   @extend .mb-3;
   border: $border-width solid var(--#{$prefix}border-color);
+  border-radius: $border-radius-lg;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .card-header {
-  font-size: 1rem;
-  font-weight: bold;
+  font-size: 0.95rem;
+  font-weight: $font-weight-semibold;
+  padding: 0.65rem 1rem;
   border-bottom: $border-width solid var(--#{$prefix}border-color);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.card-body {
+  padding: 1rem;
+}
+
+@if $enable-dark-mode {
+  @include color-mode(dark) {
+    .card {
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+  }
 }

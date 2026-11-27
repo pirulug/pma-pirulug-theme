@@ -4,8 +4,31 @@
   background-color: var(--#{$prefix}tertiary-bg);
   border-bottom: 1px solid var(--#{$prefix}border-color);
 
+  .breadcrumb {
+    align-items: center;
+    gap: 0.25rem;
+  }
+
   .breadcrumb-item {
-    font-size: $font-size-base;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.15rem 0.35rem;
+      border-radius: $border-radius-sm;
+      transition: background-color 0.15s ease, color 0.15s ease;
+
+      &:hover {
+        background-color: rgba(var(--#{$prefix}primary-rgb), 0.1);
+        text-decoration: none;
+      }
+    }
 
     + .breadcrumb-comment {
       padding-left: $breadcrumb-item-padding-x;
@@ -13,16 +36,6 @@
 
     .icon {
       margin: 0;
-    }
-  }
-}
-
-// Dark Mode
-@if $enable-dark-mode {
-  @include color-mode(dark) {
-    .breadcrumb-navbar {
-      background-color: var(--#{$prefix}tertiary-bg);
-      border-bottom: 1px solid var(--#{$prefix}border-color);
     }
   }
 }

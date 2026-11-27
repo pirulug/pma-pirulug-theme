@@ -107,3 +107,134 @@ body {
   background: rgba($black, 0.55) !important;
   opacity: 1 !important;
 }
+
+// Top navigation bar & tabs polish
+#topmenucontainer {
+  background-color: var(--#{$prefix}body-bg);
+  border-bottom: 1px solid var(--#{$prefix}border-color);
+
+  .navbar {
+    padding: 0.25rem 0.75rem;
+  }
+
+  .nav-link:not(.dropdown-item) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.75rem;
+    border-radius: $border-radius-sm;
+    font-weight: $font-weight-medium;
+    color: var(--#{$prefix}body-color);
+    transition: background-color 0.15s ease, color 0.15s ease;
+
+    &:hover {
+      background-color: rgba(var(--#{$prefix}primary-rgb), 0.08);
+      color: var(--#{$prefix}primary);
+    }
+  }
+
+  .nav-item.active > .nav-link:not(.dropdown-item),
+  .nav-link:not(.dropdown-item).active {
+    background-color: rgba(var(--#{$prefix}primary-rgb), 0.16);
+    color: var(--#{$prefix}primary) !important;
+    font-weight: $font-weight-semibold;
+
+    .icon {
+      background-color: var(--#{$prefix}primary) !important;
+    }
+  }
+
+  .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--#{$prefix}body-color);
+    transition: background-color 0.15s ease, color 0.15s ease;
+
+    a,
+    .nav-link {
+      color: inherit !important;
+      background-color: transparent !important;
+      padding: 0;
+      width: 100%;
+    }
+
+    &:hover,
+    &:focus {
+      background-color: rgba(var(--#{$prefix}primary-rgb), 0.12);
+      color: var(--#{$prefix}primary);
+    }
+
+    &.active,
+    &.active:hover,
+    &.active:focus,
+    &:active {
+      background-color: var(--#{$prefix}primary) !important;
+      color: $white !important;
+      font-weight: $font-weight-semibold;
+
+      a,
+      .nav-link {
+        color: $white !important;
+        background-color: transparent !important;
+      }
+
+      .icon {
+        background-color: $white !important;
+      }
+    }
+  }
+}
+
+// Modern alerts with left accent bar
+.alert {
+  border-radius: $border-radius;
+  border-left-width: 3px;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+// SQL Console toolbar polish
+#pma_console {
+  .toolbar {
+    border-top-left-radius: $border-radius-sm;
+    border-top-right-radius: $border-radius-sm;
+    padding: 0.2rem 0.5rem;
+    font-size: $font-size-sm;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.08);
+
+    .button,
+    .switch_button {
+      padding: 0.2rem 0.5rem;
+      border-radius: $border-radius-sm;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+  }
+}
+
+// Login page polish
+body#loginform {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0;
+  padding: 2rem 1rem;
+
+  div.container {
+    max-width: 28rem;
+    width: 100%;
+
+    .card {
+      box-shadow: $box-shadow;
+      border-radius: $border-radius-lg;
+    }
+  }
+}
+
+// Page content breathing room
+#page_content {
+  padding: 0.75rem 1rem 3rem;
+}
+

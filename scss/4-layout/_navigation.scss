@@ -55,13 +55,29 @@
   }
 
   #navipanellinks {
-    padding: 8px 10px;
-    background-color: rgba(var(--#{$prefix}body-color-rgb), 0.03);
+    padding: 6px 10px;
+    background-color: rgba(var(--#{$prefix}body-color-rgb), 0.025);
     border-bottom: 1px solid var(--#{$prefix}border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
 
     a {
-      display: inline-block;
-      padding: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border-radius: $border-radius-sm;
+      color: var(--#{$prefix}body-color);
+      transition: background-color 0.15s ease, color 0.15s ease;
+
+      &:hover {
+        background-color: rgba(var(--#{$prefix}primary-rgb), 0.12);
+        color: var(--#{$prefix}primary);
+      }
     }
   }
 
@@ -167,13 +183,21 @@
   }
 
   li {
-    margin-bottom: 0;
+    margin-bottom: 1px;
+    padding: 1px 4px;
+    border-radius: $border-radius-sm;
+    transition: background-color 0.12s ease;
+
+    &:hover:not(.fast_filter):not(#navigation_controls_outer) {
+      background-color: rgba(var(--#{$prefix}body-color-rgb), 0.045);
+    }
 
     &.activePointer,
     &.selected {
-      color: var(--#{$prefix}body-color);
-      background-color: rgba(var(--#{$prefix}primary-rgb), 0.15);
-      border-radius: 3px;
+      color: var(--#{$prefix}emphasis-color);
+      background-color: rgba(var(--#{$prefix}primary-rgb), 0.14);
+      border-radius: $border-radius-sm;
+      font-weight: $font-weight-medium;
     }
 
     .dbItemControls {
@@ -415,14 +439,21 @@ li.fast_filter {
 
 // Quick warp links
 .pma_quick_warp {
-  margin-top: 5px;
-  margin-left: 2px;
+  margin: 6px 8px 4px;
   position: relative;
+  display: flex;
+  gap: 6px;
 
   .drop_list {
-    float: left;
-    margin-left: 3px;
+    flex: 1;
+    margin-left: 0;
     padding: 2px 0;
+
+    .drop_button {
+      display: block;
+      text-align: center;
+      width: 100%;
+    }
 
     &:hover {
       .drop_button {
